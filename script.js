@@ -34,7 +34,7 @@ const CONFIG = {
       title: "Halloween on Church Street",
       tag: "Where it all began",
       photo: "assets/images/cartoon/story-01-church-street.svg",
-      text: "I had just lost my job, and I thought those were my last days in Bangalore. So I went to Church Street for one last Halloween night with friends. Some friends of friends joined us, and one of them was you. I thought the city was saying goodbye to me. It was actually giving me the best reason to stay.",
+      text: "I had just lost my job, and I thought those were my last days in Bangalore. So my friends and I went to Church Street for one last Halloween night. A few of their friends came along too, and one of them was a girl I had never met before. That was you. I thought the city was saying goodbye to me. It was actually introducing me to the best reason to stay.",
     },
     {
       title: "One Referral, One Crazy Mail",
@@ -49,10 +49,10 @@ const CONFIG = {
       text: "The next week we met again, over tea at a small tea shop. Soon after, I got a job offer, and the first thing I wanted to do was celebrate it with you and our friends. Maybe it was luck. I like to believe it was you.",
     },
     {
-      title: "Games Till 3 AM in Madiwala",
+      title: "Dumb Charades Till 3 AM",
       tag: "Nights that never wanted to end",
       photo: "assets/images/cartoon/story-04-madiwala-nights.svg",
-      text: "Long nights in Madiwala, playing games with everyone until 3 in the morning, laughing at everything and nothing. Somewhere between the rounds and the silly jokes, I stopped watching the game and started watching you.",
+      text: "Long nights in Madiwala, playing dumb charades with everyone until 3 in the morning. One person acting out a movie without a word, everyone else shouting wild guesses, all of us laughing until it hurt. Somewhere between the rounds, I stopped trying to guess the movie and started watching you.",
     },
     {
       title: "Nandi Hills, in December",
@@ -73,22 +73,16 @@ const CONFIG = {
       text: "Every morning at 6, tea together. When you came back from your night shift, we went for tea. When I finished office in the evening, we went for tea again. Hundreds of cups later, tea still tastes best when it's with you.",
     },
     {
-      title: "Home, Since April",
-      tag: "Two hearts, one home",
-      photo: "assets/images/cartoon/story-08-our-home.svg",
-      text: "In April, we started living together. \"See you tomorrow\" became \"good morning\" in the same home. Shared tea, shared plans, and a little place that finally feels like us.",
-    },
-    {
       title: "Wayanad, Ooty and Goa",
       tag: "Every road leads to you",
-      photo: "assets/images/cartoon/story-09-trips.svg",
+      photo: "assets/images/cartoon/story-08-trips.svg",
       text: "I took you to Wayanad, my hometown, and showed you where I come from. We wandered through the misty hills of Ooty, and laughed our way across Goa with our friends. Every place I've been with you has felt like home.",
     },
     {
       title: "Still Choosing Each Other",
       tag: "Today, tomorrow, always",
-      photo: "assets/images/cartoon/story-10-still-choosing.svg",
-      text: "From a Halloween night on Church Street to a home of our own, here we are. Still choosing each other. And if I had to choose again, I would choose you, every single time.",
+      photo: "assets/images/cartoon/story-09-still-choosing.svg",
+      text: "From a Halloween night on Church Street to a hundred cups of tea and a few beautiful trips, here we are. Still choosing each other. And if I had to choose again, I would choose you, every single time.",
     },
   ],
 

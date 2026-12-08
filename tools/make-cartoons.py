@@ -882,29 +882,37 @@ def ch_teashop():
     return svg(W, H, body, defs)
 
 
+def clapper(x, y, s=1, rot=0):
+    return (f'<g transform="translate({x} {y}) rotate({rot}) scale({s})">'
+            f'<rect x="-34" y="-20" width="68" height="46" rx="4" fill="#2e2a3a" stroke="{LINE}" stroke-width="2.5"/>'
+            f'<path d="M-34 -20 L34 -20 L30 -40 L-38 -32 Z" fill="#fff" stroke="{LINE}" stroke-width="2.5" stroke-linejoin="round"/>'
+            f'<path d="M-24 -34 L-18 -21 M-6 -36 L0 -21 M12 -38 L18 -21" stroke="#2e2a3a" stroke-width="6"/>'
+            f'<path d="M-24 -2 L24 -2 M-24 10 L12 10" stroke="#fff" stroke-width="3" opacity=".7"/></g>')
+
+
 def ch_games():
     W, H = 800, 600
     rng = random.Random(204)
     defs = lin("bg", [(0, "#2a1f5a"), (1, "#4a2a6e")]) + MOON_DEFS
     body = f'<rect width="{W}" height="{H}" fill="url(#bg)"/>'
-    body += f'<rect x="520" y="70" width="210" height="160" rx="10" fill="#120c30" stroke="#d4af6a" stroke-width="5"/>'
-    body += moon(625, 150, 34, glow=False) + stars(rng, 10, 0, 0)
-    body += f'<path d="M625 70 L625 230 M520 150 L730 150" stroke="#d4af6a" stroke-width="3" opacity=".6"/>'
-    body += clock(140, 130, 58, 90, 0)
-    body += label(140, 230, "3 AM", 34, "#ffe08a", 1)
-    body += string_lights(-10, 480, 20, 30)
+    body += f'<rect x="560" y="60" width="190" height="140" rx="10" fill="#120c30" stroke="#d4af6a" stroke-width="5"/>'
+    body += moon(655, 130, 30, glow=False)
+    body += f'<path d="M655 60 L655 200 M560 130 L750 130" stroke="#d4af6a" stroke-width="3" opacity=".6"/>'
+    body += clock(110, 120, 52, 90, 0)
+    body += label(110, 210, "3 AM", 34, "#ffe08a", 1)
+    body += string_lights(-10, 520, 20, 30)
+    body += f'<rect x="250" y="36" width="270" height="56" rx="12" fill="#e0486f" stroke="#ffe08a" stroke-width="3"/>'
+    body += label(385, 74, "Dumb Charades", 34, "#fff", 1)
     body += f'<rect y="500" width="{W}" height="100" fill="#3a2350"/>'
-    cards_l = "".join(f'<rect x="-14" y="-40" width="28" height="40" rx="4" fill="#fff" stroke="{LINE}" stroke-width="2" transform="rotate({a})"/>' for a in (-24, -8, 8))
-    cards_r = "".join(f'<rect x="-14" y="-40" width="28" height="40" rx="4" fill="#fff" stroke="{LINE}" stroke-width="2" transform="rotate({a})"/>' for a in (-8, 8, 24))
-    body += him(290, 590, 1.15, eye=("happy", "happy"), mth="laugh", la=(-40, -100), ra=(46, -116), tilt=-6,
-                front=f'<g transform="translate(46 -116)">{cards_l}' + heart(0, -26, 6, "#e0486f") + "</g>")
-    body += her(510, 590, 1.15, eye=("wink", "open"), mth="tongue", acc="bow", la=(-46, -116), ra=(40, -100), tilt=8,
-                front=f'<g transform="translate(-46 -116)">{cards_r}' + heart(0, -26, 6, "#e0486f") + "</g>")
-    body += f'<rect x="260" y="492" width="280" height="14" rx="6" fill="#b07a5a" stroke="{LINE}" stroke-width="3"/>'
-    for i, a in enumerate((-15, 10, 30)):
-        body += f'<rect x="{360 + i * 30}" y="470" width="28" height="40" rx="4" fill="#fff" stroke="{LINE}" stroke-width="2" transform="rotate({a} {374 + i * 30} 490)"/>'
-    body += label(400, 330, "haha!", 34, "#ff9ab4", 0.9)
-    body += floating_hearts(rng, 6, 330, 200, 470, 300, smin=6, smax=11)
+    # him guessing, pointing at her
+    body += him(250, 590, 1.15, eye=("open", "open"), look=(4, -2), mth="laugh", la=(-46, -150), ra=(70, -150), tilt=-4)
+    body += speech(180, 140, 230, 56, "#fff", "left", label(295, 178, "Is it... Titanic?!", 28, "#6b3a44"))
+    # her acting it out: arms wide open, no talking allowed
+    body += her(530, 590, 1.15, eye=("closed", "closed"), mth="o", acc="bow", la=(-92, -196), ra=(92, -196), tilt=-6)
+    body += label(670, 255, "shh... no talking!", 26, "#ffd6e2", 0.95)
+    body += clapper(400, 520, 1.1, -8)
+    body += sparkle(470, 300, 12, "#ffe08a") + sparkle(600, 280, 9, "#fff")
+    body += floating_hearts(rng, 6, 330, 250, 470, 330, smin=6, smax=11)
     return svg(W, H, body, defs)
 
 
@@ -982,26 +990,6 @@ def house(x, y, s=1):
     )
 
 
-def ch_home():
-    W, H = 800, 600
-    rng = random.Random(208)
-    defs = lin("bg", [(0, "#24174e"), (1, "#7d4b8f")]) + MOON_DEFS
-    body = f'<rect width="{W}" height="{H}" fill="url(#bg)"/>'
-    body += stars(rng, 70, W, 300)
-    body += moon(680, 90, 36)
-    body += ground(W, H, 480, "#3b2a5e", 16)
-    body += f'<circle cx="400" cy="380" r="240" fill="#ffd27a" opacity=".12"/>'
-    body += house(400, 480, 1.3)
-    body += f'<path d="M360 480 L330 600 L470 600 L440 480 Z" fill="#c9a6b0" opacity=".6"/>'
-    body += f'<rect x="355" y="482" width="90" height="16" rx="4" fill="#e0486f"/>' + label(400, 496, "home", 16, "#fff", 1)
-    body += him(240, 590, 1.0, eye=("happy", "happy"), mth="smile", la=(-44, -70), ra=(44, -70), tilt=6)
-    body += her(560, 590, 1.0, eye=("happy", "happy"), mth="smile", acc="bow", la=(-44, -70), ra=(42, -66), tilt=-6)
-    body += flowers(rng, 12, 0, 250, 500, 595) + flowers(rng, 12, 550, 800, 500, 595)
-    body += label(130, 90, "since April ♡", 36, "#ffe8f0", 0.95)
-    body += heart(400, 140, 16, "#ff9ab4", 0.9)
-    return svg(W, H, body, defs)
-
-
 def postcard(x, y, rot, inner_id, title, scene):
     return (f'<g transform="translate({x} {y}) rotate({rot})">'
             f'<rect x="-118" y="-98" width="236" height="210" rx="8" fill="#fff" stroke="{LINE}" stroke-width="2.5"/>'
@@ -1057,9 +1045,8 @@ SCENES = {
     "story-05-nandi-hills.svg": ch_nandi,
     "story-06-no-proposal.svg": ch_knowing,
     "story-07-tea-at-6.svg": ch_tea,
-    "story-08-our-home.svg": ch_home,
-    "story-09-trips.svg": ch_trips,
-    "story-10-still-choosing.svg": ch7,
+    "story-08-trips.svg": ch_trips,
+    "story-09-still-choosing.svg": ch7,
 }
 
 if __name__ == "__main__":
