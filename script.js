@@ -28,49 +28,67 @@ const CONFIG = {
     "Kuppu happiest birthday i love you more...\n\n" +
     "Maybe the moment you knew. Maybe a silly inside joke. Maybe just how proud of you I am. Whatever it is, say it in your words, because your words are the ones that matter most to her.",
 
-  // Our story — one entry per chapter
+  // Our story — one entry per chapter (tag = the little label under each title)
   chapters: [
     {
-      title: "The Day We Met",
-      date: "Add the date",
-      photo: "assets/images/cartoon/chapter-1.svg",
-      text: "I didn't know it then, but that ordinary day was quietly writing the first line of my favourite story. One moment, one glance — and nothing was ever quite the same again.",
+      title: "Halloween on Church Street",
+      tag: "Where it all began",
+      photo: "assets/images/cartoon/story-01-church-street.svg",
+      text: "I had just lost my job, and I thought those were my last days in Bangalore. So I went to Church Street for one last Halloween night with friends. Some friends of friends joined us, and one of them was you. I thought the city was saying goodbye to me. It was actually giving me the best reason to stay.",
     },
     {
-      title: "Our First Conversation",
-      date: "Add the date",
-      photo: "assets/images/cartoon/chapter-2.svg",
-      text: "A few simple words that turned into hours. I remember smiling at my screen like a fool, wishing the conversation would never end — and secretly hoping you felt the same.",
+      title: "One Referral, One Crazy Mail",
+      tag: "A week of little emails",
+      photo: "assets/images/cartoon/story-02-mails.svg",
+      text: "I asked you for a referral, and you sent it. The very next day I wrote you a slightly crazy mail, and you wrote back. For one whole week, our inboxes became our own little world. I've opened thousands of emails in my life, but yours were the only ones that made me smile like a fool.",
     },
     {
-      title: "When I Fell in Love With You",
-      date: "Add the date",
-      photo: "assets/images/cartoon/chapter-3.svg",
-      text: "There wasn't a single grand moment — just a quiet realisation that you had become my favourite thought, my first smile in the morning, and my last wish at night.",
+      title: "Tea, Luck and a Job Offer",
+      tag: "You brought me luck",
+      photo: "assets/images/cartoon/story-03-tea-shop.svg",
+      text: "The next week we met again, over tea at a small tea shop. Soon after, I got a job offer, and the first thing I wanted to do was celebrate it with you and our friends. Maybe it was luck. I like to believe it was you.",
     },
     {
-      title: "Our First Date",
-      date: "Add the date",
-      photo: "assets/images/cartoon/chapter-4.svg",
-      text: "Nervous hands, shy smiles, and a heart beating far too loudly. I don't remember everything we talked about, but I remember exactly how it felt to sit beside you.",
+      title: "Games Till 3 AM in Madiwala",
+      tag: "Nights that never wanted to end",
+      photo: "assets/images/cartoon/story-04-madiwala-nights.svg",
+      text: "Long nights in Madiwala, playing games with everyone until 3 in the morning, laughing at everything and nothing. Somewhere between the rounds and the silly jokes, I stopped watching the game and started watching you.",
     },
     {
-      title: "Our Beautiful Memories",
-      date: "Add the date",
-      photo: "assets/images/cartoon/chapter-5.svg",
-      text: "Late-night talks, random adventures, laughter that made our stomachs hurt — little moments that slowly became the most precious collection of my life.",
+      title: "Nandi Hills, in December",
+      tag: "Above the clouds, beside you",
+      photo: "assets/images/cartoon/story-05-nandi-hills.svg",
+      text: "In December, just the two of us went to Nandi Hills. Standing above the clouds with you next to me, I knew something beautiful had started. Nobody said it out loud, but my heart already had.",
     },
     {
-      title: "The Distance, Fights, and Understanding",
-      date: "Add the date",
-      photo: "assets/images/cartoon/chapter-6.svg",
-      text: "Not every page was easy. There was distance, there were tears, there were words we didn't mean. But every storm taught us how to hold on tighter and understand each other better.",
+      title: "No Proposal, Just Knowing",
+      tag: "Some things don't need words",
+      photo: "assets/images/cartoon/story-06-no-proposal.svg",
+      text: "We never proposed to each other. We didn't need to. It was there in every message, every phone call, every \"good morning\" and every \"reached home?\". We both just knew, and knowing was enough.",
+    },
+    {
+      title: "Our Tea at 6 AM",
+      tag: "Every morning, every evening",
+      photo: "assets/images/cartoon/story-07-tea-at-6.svg",
+      text: "Every morning at 6, tea together. When you came back from your night shift, we went for tea. When I finished office in the evening, we went for tea again. Hundreds of cups later, tea still tastes best when it's with you.",
+    },
+    {
+      title: "Home, Since April",
+      tag: "Two hearts, one home",
+      photo: "assets/images/cartoon/story-08-our-home.svg",
+      text: "In April, we started living together. \"See you tomorrow\" became \"good morning\" in the same home. Shared tea, shared plans, and a little place that finally feels like us.",
+    },
+    {
+      title: "Wayanad, Ooty and Goa",
+      tag: "Every road leads to you",
+      photo: "assets/images/cartoon/story-09-trips.svg",
+      text: "I took you to Wayanad, my hometown, and showed you where I come from. We wandered through the misty hills of Ooty, and laughed our way across Goa with our friends. Every place I've been with you has felt like home.",
     },
     {
       title: "Still Choosing Each Other",
-      date: "Today & every day",
-      photo: "assets/images/cartoon/chapter-7.svg",
-      text: "After everything — the good, the hard, and the beautiful — here we are. Still choosing each other. And if I had to choose again, I would choose you, every single time.",
+      tag: "Today, tomorrow, always",
+      photo: "assets/images/cartoon/story-10-still-choosing.svg",
+      text: "From a Halloween night on Church Street to a home of our own, here we are. Still choosing each other. And if I had to choose again, I would choose you, every single time.",
     },
   ],
 
@@ -169,7 +187,6 @@ const CONFIG = {
 
   /* ---------- Render timeline ---------- */
   const WORDS = ["One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine", "Ten", "Eleven", "Twelve"];
-  const CAL = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2v2H5a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2h-2V2h-2v2H9V2H7zm-2 7h14v10H5V9z"/></svg>';
   $("#timeline").innerHTML = CONFIG.chapters.map((c, i) => `
     <li class="chapter">
       <span class="chapter__marker">${HEART}</span>
@@ -179,7 +196,7 @@ const CONFIG = {
       <div class="chapter__body reveal" style="--delay:.15s">
         <p class="chapter__num">Chapter ${WORDS[i] || i + 1}</p>
         <h3 class="chapter__title">${esc(c.title)}</h3>
-        <p class="chapter__date">${CAL}<span>${esc(c.date)}</span></p>
+        <p class="chapter__date">${HEART}<span>${esc(c.tag)}</span></p>
         <p class="chapter__text">${esc(c.text)}</p>
       </div>
     </li>`).join("");
@@ -222,13 +239,33 @@ const CONFIG = {
     ctx.bezierCurveTo(-s * 1.15, -s * 0.15, -s * 0.5, -s * 0.9, 0, -s * 0.3);
     ctx.closePath();
   }
+  /* Size a full-screen canvas to the box it is actually shown in (not
+     window.innerWidth, which differs while zoomed or pinch-zoomed). */
+  function canvasBox(canvas) {
+    const r = canvas.getBoundingClientRect();
+    return { w: Math.max(1, Math.round(r.width || window.innerWidth)), h: Math.max(1, Math.round(r.height || window.innerHeight)) };
+  }
   function fitCanvas(canvas, ctx) {
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    const w = window.innerWidth, h = window.innerHeight;
+    const { w, h } = canvasBox(canvas);
     canvas.width = Math.round(w * dpr);
     canvas.height = Math.round(h * dpr);
+    canvas._dpr = dpr;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     return { w, h };
+  }
+  // True when the screen size or zoom changed since the canvas was last sized
+  function canvasStale(canvas) {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const { w, h } = canvasBox(canvas);
+    return canvas._dpr !== dpr || canvas.width !== Math.round(w * dpr) || canvas.height !== Math.round(h * dpr);
+  }
+  // Wipe every pixel, whatever the current transform is
+  function wipe(canvas, ctx) {
+    ctx.save();
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    ctx.restore();
   }
 
   /* =========================================================
@@ -272,7 +309,8 @@ const CONFIG = {
     }
     function start() { if (!raf) raf = requestAnimationFrame(tick); }
     function tick() {
-      ctx.clearRect(0, 0, W, H);
+      if (canvasStale(canvas)) resize();
+      wipe(canvas, ctx);
       parts = parts.filter((p) => p.life < p.ttl && p.y < H + 40);
       for (const p of parts) {
         p.vx *= 0.985;
@@ -292,7 +330,7 @@ const CONFIG = {
         else { ctx.beginPath(); ctx.arc(0, 0, p.size / 3, 0, Math.PI * 2); ctx.fill(); }
         ctx.restore();
       }
-      raf = parts.length ? requestAnimationFrame(tick) : (ctx.clearRect(0, 0, W, H), null);
+      raf = parts.length ? requestAnimationFrame(tick) : (wipe(canvas, ctx), null);
     }
     return { burst, rain };
   })();
@@ -340,7 +378,8 @@ const CONFIG = {
     }
 
     function tick(t) {
-      ctx.clearRect(0, 0, W, H);
+      if (canvasStale(canvas)) resize();
+      wipe(canvas, ctx);
       for (const p of parts) {
         p.y += p.vy;
         p.x += Math.sin(t * 0.0006 + p.seed) * (p.type === "petal" ? 0.8 : 0.35);
@@ -387,6 +426,7 @@ const CONFIG = {
       running = false;
       cancelAnimationFrame(raf);
       raf = null;
+      wipe(canvas, ctx);
     }
     window.addEventListener("resize", () => { if (parts.length) resize(); });
     document.addEventListener("visibilitychange", () => {
@@ -440,10 +480,13 @@ const CONFIG = {
   /* Autoplay: try as soon as the page opens. Browsers usually block sound
      until the first interaction, so if blocked, start on her first tap,
      click, or key press anywhere on the page. */
-  const UNLOCK_EVENTS = ["pointerdown", "touchstart", "keydown"];
+  /* iPhone Safari only lets sound start from touchend / click / keydown,
+     so listen for all of them and stop listening once the song is playing. */
+  const UNLOCK_EVENTS = ["pointerdown", "touchstart", "touchend", "click", "keydown"];
   function unlockAudio() {
-    UNLOCK_EVENTS.forEach((t) => document.removeEventListener(t, unlockAudio, true));
-    playMusic();
+    playMusic().then((ok) => {
+      if (ok) UNLOCK_EVENTS.forEach((t) => document.removeEventListener(t, unlockAudio, true));
+    });
   }
   playMusic().then((ok) => {
     if (!ok) UNLOCK_EVENTS.forEach((t) => document.addEventListener(t, unlockAudio, { capture: true, passive: true }));
@@ -742,7 +785,8 @@ const CONFIG = {
     }
 
     function draw(t) {
-      ctx.clearRect(0, 0, W, H);
+      if (canvasStale(canvas)) resize();
+      wipe(canvas, ctx);
 
       // twinkling stars
       for (const s of stars) {

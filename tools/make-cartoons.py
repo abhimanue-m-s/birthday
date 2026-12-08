@@ -3,7 +3,7 @@ Generates the romantic cartoon illustrations used by the site
 (assets/images/cartoon/*.svg). Run:  python tools/make-cartoons.py
 
 Everything is hand-built SVG: two chibi characters (her & him) plus
-scenery helpers, composed into 9 scenes.
+scenery helpers, composed into the birthday portrait, the couple picture and our story.
 """
 import math
 import os
@@ -356,6 +356,13 @@ def her(
             f'fill="#f5c542" stroke="{LINE}" stroke-width="3" stroke-linejoin="round"/>'
             f'<circle cx="0" cy="{hy - 72}" r="5" fill="#e0486f"/><circle cx="-20" cy="{hy - 66}" r="3.5" fill="#cdbdf0"/><circle cx="20" cy="{hy - 66}" r="3.5" fill="#cdbdf0"/>'
         )
+    elif acc == "witch":
+        parts.append(
+            f'<path d="M-78 {hy - 50} Q0 {hy - 74} 78 {hy - 50} Q0 {hy - 38} -78 {hy - 50} Z" fill="#3a2a5e" stroke="{LINE}" stroke-width="3"/>'
+            f'<path d="M-40 {hy - 56} Q-10 {hy - 120} 24 {hy - 150} Q30 {hy - 110} 40 {hy - 56} Z" fill="#3a2a5e" stroke="{LINE}" stroke-width="3" stroke-linejoin="round"/>'
+            f'<path d="M-38 {hy - 66} Q0 {hy - 76} 40 {hy - 66}" stroke="#f28c28" stroke-width="7" fill="none"/>'
+            + heart(30, hy - 90, 6, "#ffd27a")
+        )
     elif acc == "party":
         parts.append(
             f'<path d="M8 {hy - 56} L34 {hy - 120} L58 {hy - 44} Z" fill="#cdbdf0" stroke="{LINE}" stroke-width="3" stroke-linejoin="round"/>'
@@ -409,6 +416,11 @@ def him(
     parts.append(eyes(eye, hy, look, girl=False))
     parts.append(blush(hy, blushy))
     parts.append(mouth(mth, hy))
+    if acc == "horns":
+        parts.append(
+            f'<path d="M-40 {hy - 50} Q-52 {hy - 84} -30 {hy - 92} Q-34 {hy - 70} -20 {hy - 58} Z" fill="#e0486f" stroke="{LINE}" stroke-width="3" stroke-linejoin="round"/>'
+            f'<path d="M40 {hy - 50} Q52 {hy - 84} 30 {hy - 92} Q34 {hy - 70} 20 {hy - 58} Z" fill="#e0486f" stroke="{LINE}" stroke-width="3" stroke-linejoin="round"/>'
+        )
     if acc == "party":
         parts.append(
             f'<path d="M-50 {hy - 50} L-30 {hy - 124} L-4 {hy - 60} Z" fill="#9db8ec" stroke="{LINE}" stroke-width="3" stroke-linejoin="round"/>'
@@ -735,11 +747,319 @@ def ch7():
     return svg(W, H, body, defs)
 
 
+# ---------- our real story (800 x 600)
+def pumpkin(x, y, s=1, face=True):
+    f = ""
+    if face:
+        f = (f'<path d="M-14 -6 l7 -9 l7 9 Z M2 -6 l7 -9 l7 9 Z" fill="#5a2a00" transform="translate(-1 0)"/>'
+             f'<path d="M-16 6 Q0 20 16 6 L10 8 L6 4 L2 9 L-2 4 L-6 9 L-10 4 Z" fill="#5a2a00"/>')
+    return (f'<g transform="translate({x} {y}) scale({s})">'
+            f'<rect x="-3" y="-34" width="6" height="12" rx="2" fill="#4f7a3a"/>'
+            f'<ellipse cx="-14" cy="0" rx="18" ry="24" fill="#f28c28" stroke="{LINE}" stroke-width="2.5"/>'
+            f'<ellipse cx="14" cy="0" rx="18" ry="24" fill="#f28c28" stroke="{LINE}" stroke-width="2.5"/>'
+            f'<ellipse cx="0" cy="0" rx="18" ry="25" fill="#ff9f3a" stroke="{LINE}" stroke-width="2.5"/>'
+            f'{f}</g>')
+
+
+def bat(x, y, s=1, c="#2a1636"):
+    return (f'<path transform="translate({x} {y}) scale({s})" fill="{c}" '
+            f'd="M0 0 Q-8 -10 -18 -8 Q-26 -14 -36 -6 Q-28 -4 -26 4 Q-18 0 -10 6 Q-4 2 0 6 Q4 2 10 6 Q18 0 26 4 Q28 -4 36 -6 Q26 -14 18 -8 Q8 -10 0 0 Z"/>')
+
+
+def envelope(x, y, s=1, rot=0, col="#fff"):
+    return (f'<g transform="translate({x} {y}) rotate({rot}) scale({s})">'
+            f'<rect x="-26" y="-17" width="52" height="34" rx="4" fill="{col}" stroke="{LINE}" stroke-width="2.5"/>'
+            f'<path d="M-26 -15 L0 4 L26 -15" fill="none" stroke="{LINE}" stroke-width="2.5" stroke-linejoin="round"/>'
+            + heart(0, 2, 7, "#e0486f") + "</g>")
+
+
+def chai(x, y, s=1):
+    return (f'<g transform="translate({x} {y}) scale({s})">'
+            f'<path d="M-11 -26 L11 -26 L8 0 L-8 0 Z" fill="#fff" fill-opacity=".55" stroke="{LINE}" stroke-width="2.2" stroke-linejoin="round"/>'
+            f'<path d="M-10 -18 L10 -18 L8 0 L-8 0 Z" fill="#c98a4b"/>'
+            f'<path d="M-4 -32 q-5 -8 0 -15 q5 -7 0 -14 M5 -32 q-5 -8 0 -15" stroke="#fff" stroke-width="2.2" fill="none" opacity=".7" stroke-linecap="round"/>'
+            "</g>")
+
+
+def clock(x, y, r, h_angle, m_angle, face="#fff8ec"):
+    hx, hy_ = r * 0.5 * math.sin(math.radians(h_angle)), -r * 0.5 * math.cos(math.radians(h_angle))
+    mx, my = r * 0.75 * math.sin(math.radians(m_angle)), -r * 0.75 * math.cos(math.radians(m_angle))
+    ticks = "".join(
+        f'<circle cx="{r * 0.82 * math.sin(a):.1f}" cy="{-r * 0.82 * math.cos(a):.1f}" r="2" fill="{LINE}"/>'
+        for a in [i * math.pi / 6 for i in range(12)])
+    return (f'<g transform="translate({x} {y})"><circle r="{r}" fill="{face}" stroke="{LINE}" stroke-width="4"/>{ticks}'
+            f'<path d="M0 0 L{hx:.1f} {hy_:.1f}" stroke="{LINE}" stroke-width="5" stroke-linecap="round"/>'
+            f'<path d="M0 0 L{mx:.1f} {my:.1f}" stroke="#e0486f" stroke-width="3.5" stroke-linecap="round"/>'
+            f'<circle r="4" fill="{LINE}"/></g>')
+
+
+def ch_halloween():
+    W, H = 800, 600
+    rng = random.Random(201)
+    defs = lin("bg", [(0, "#1b1040"), (0.6, "#4a2366"), (1, "#c2577a")]) + MOON_DEFS
+    body = f'<rect width="{W}" height="{H}" fill="url(#bg)"/>'
+    body += stars(rng, 50, W, 220)
+    body += moon(660, 90, 44)
+    body += bat(150, 80, 1) + bat(230, 120, 0.7) + bat(560, 150, 0.8)
+    # Church Street buildings
+    bx = 0
+    cols = ["#2e1f4f", "#3a2660", "#2a1a46", "#352457", "#2e1f4f", "#3a2660"]
+    for i, w in enumerate([140, 120, 150, 110, 150, 140]):
+        top = 230 + (i % 3) * 30
+        body += f'<rect x="{bx}" y="{top}" width="{w}" height="{480 - top}" fill="{cols[i]}"/>'
+        for wy in range(top + 25, 430, 50):
+            for wx in range(bx + 20, bx + w - 30, 40):
+                lit = rng.random() < 0.7
+                body += f'<rect x="{wx}" y="{wy}" width="22" height="28" rx="3" fill="{"#ffd27a" if lit else "#1a1236"}" opacity="{0.9 if lit else 1}"/>'
+        bx += w
+    body += string_lights(-10, 810, 250, 40, ("#ff9f3a", "#ffe08a", "#cdbdf0"))
+    # street sign
+    body += f'<rect x="676" y="300" width="8" height="180" fill="#5c4450"/><rect x="606" y="300" width="150" height="40" rx="6" fill="#2f7a5a" stroke="#fff" stroke-width="3"/>'
+    body += label(681, 330, "Church St.", 28, "#fff", 1)
+    body += f'<rect y="470" width="{W}" height="130" fill="#3b2a4e"/><rect y="470" width="{W}" height="8" fill="#5a4470"/>'
+    body += pumpkin(90, 520, 1.1) + pumpkin(150, 548, 0.7) + pumpkin(700, 530, 1.0)
+    witch = ("witch")
+    body += him(300, 585, 1.1, eye=("open", "open"), look=(4, 0), mth="smile", blushy=True, acc="horns", la=(-44, -70), ra=(44, -70))
+    body += her(500, 585, 1.1, eye=("open", "open"), look=(-4, 0), mth="shy", blushy=True, acc="witch", dress="#b39ddb", dress_dark="#8f74c9",
+                la=(-44, -70), ra=(46, -70))
+    body += sparkle(400, 260, 18, "#ffd27a") + heart(400, 300, 18, "#ff6b8e") + heart(376, 334, 9, "#ff9ab4") + heart(426, 330, 10, "#ff9ab4")
+    return svg(W, H, body, defs)
+
+
+def ch_mail():
+    W, H = 800, 600
+    rng = random.Random(202)
+    defs = lin("l", [(0, "#dff0ff"), (1, "#ffe1ec")]) + lin("r", [(0, "#ffe9f1"), (1, "#f1e4ff")])
+    body = f'<rect width="400" height="{H}" fill="url(#l)"/><rect x="400" width="400" height="{H}" fill="url(#r)"/>'
+    body += cloud(110, 80, 0.7) + cloud(690, 100, 0.6)
+    body += f'<rect y="500" width="{W}" height="100" fill="#d9c3d6"/>'
+    body += f'<path d="M398 0 L402 0 L402 600 L398 600 Z" fill="#fff" opacity=".6"/>'
+    # desks with laptops
+    for cx in (200, 600):
+        body += f'<rect x="{cx - 120}" y="525" width="240" height="18" rx="6" fill="#b07a5a" stroke="{LINE}" stroke-width="3"/>'
+    body += him(200, 590, 1.05, eye=("happy", "happy"), mth="laugh", la=(-40, -100), ra=(40, -100), tilt=-5)
+    body += her(600, 590, 1.05, eye=("open", "open"), look=(-3, 2), mth="laugh", blushy=True, la=(-40, -100), ra=(40, -100), tilt=6)
+    for cx, col in ((200, "#9db8ec"), (600, "#f48fb1")):
+        body += (f'<path d="M{cx - 66} 525 L{cx + 66} 525 L{cx + 56} 458 L{cx - 56} 458 Z" fill="#e8e6f2" stroke="{LINE}" stroke-width="3" stroke-linejoin="round"/>'
+                 f'<circle cx="{cx}" cy="490" r="9" fill="{col}"/>')
+    # flying mails
+    body += f'<path d="M250 260 Q400 120 550 260" stroke="#e0486f" stroke-width="3" fill="none" stroke-dasharray="6 10" opacity=".6"/>'
+    body += f'<path d="M550 330 Q400 430 250 330" stroke="#9db8ec" stroke-width="3" fill="none" stroke-dasharray="6 10" opacity=".7"/>'
+    body += envelope(330, 196, 1.1, -12) + envelope(470, 196, 1.1, 10, "#ffe6ee") + envelope(400, 170, 1.3, 0) + envelope(400, 382, 1.1, 0, "#e8f0ff")
+    body += speech(300, 60, 200, 50, "#fff", "left", label(400, 95, "Re: Re: Re: ♡", 28, "#6b3a44"))
+    body += floating_hearts(rng, 8, 300, 220, 500, 330, smin=6, smax=12)
+    return svg(W, H, body, defs)
+
+
+def ch_teashop():
+    W, H = 800, 600
+    rng = random.Random(203)
+    defs = lin("bg", [(0, "#ffcf9a"), (1, "#ffb3c7")]) + lin("tbl", [(0, "#c98a5a"), (1, "#a0683e")])
+    body = f'<rect width="{W}" height="{H}" fill="url(#bg)"/>'
+    # tea stall
+    body += f'<rect x="40" y="120" width="720" height="360" rx="10" fill="#fff4e4" opacity=".55"/>'
+    for i in range(9):
+        c = "#e0486f" if i % 2 == 0 else "#fff"
+        body += f'<path d="M{40 + i * 80} 70 L{120 + i * 80} 70 L{120 + i * 80} 120 Q{80 + i * 80} 140 {40 + i * 80} 120 Z" fill="{c}" stroke="{LINE}" stroke-width="2.5"/>'
+    body += f'<rect x="300" y="20" width="200" height="54" rx="10" fill="#7a3a2a" stroke="#f3e1b5" stroke-width="4"/>'
+    body += label(400, 60, "Chai ♡", 38, "#ffe08a", 1)
+    # kettle
+    body += (f'<g transform="translate(95 330)"><ellipse cx="0" cy="0" rx="42" ry="36" fill="#c0c4cc" stroke="{LINE}" stroke-width="3"/>'
+             f'<path d="M38 -6 L70 -28" stroke="{LINE}" stroke-width="10" stroke-linecap="round"/><path d="M38 -6 L70 -28" stroke="#c0c4cc" stroke-width="5" stroke-linecap="round"/>'
+             f'<path d="M-26 -30 Q0 -64 26 -30" fill="none" stroke="{LINE}" stroke-width="5"/><circle cy="-36" r="6" fill="{LINE}"/>'
+             f'<path d="M72 -40 q-6 -12 2 -22 q8 -10 0 -20" stroke="#fff" stroke-width="3" fill="none" opacity=".8"/></g>')
+    body += him(300, 600, 1.15, eye=("happy", "happy"), mth="laugh", la=(-44, -80), ra=(52, -230),
+                front=f'<g transform="translate(60 -258) rotate(10)"><rect x="-30" y="-38" width="60" height="76" rx="4" fill="#fff" stroke="{LINE}" stroke-width="2.5"/>'
+                      f'<path d="M-18 -18 L18 -18 M-18 -6 L18 -6 M-18 6 L10 6" stroke="#c9a6b0" stroke-width="3"/>'
+                      f'<circle cx="12" cy="22" r="10" fill="#f5c542" stroke="{LINE}" stroke-width="2"/></g>')
+    body += label(640, 200, "I got the job!", 34, "#b3193b", 1)
+    body += her(520, 600, 1.15, eye=("happy", "happy"), mth="laugh", blushy=True, acc="flower", la=(-14, -150), ra=(14, -150))
+    body += f'<rect x="150" y="490" width="500" height="22" rx="8" fill="url(#tbl)" stroke="{LINE}" stroke-width="3"/><rect x="170" y="512" width="460" height="88" fill="#8a5a3a"/>'
+    body += chai(330, 490, 1.2) + chai(470, 490, 1.2) + chai(400, 490, 1.0)
+    body += "".join(
+        f'<rect x="{rng.uniform(200, 640):.0f}" y="{rng.uniform(130, 330):.0f}" width="9" height="5" rx="1.5" fill="{rng.choice(["#e0486f", "#ffd27a", "#9db8ec", "#fff"])}" transform="rotate({rng.uniform(0, 180):.0f} 400 230)"/>'
+        for _ in range(40))
+    return svg(W, H, body, defs)
+
+
+def ch_games():
+    W, H = 800, 600
+    rng = random.Random(204)
+    defs = lin("bg", [(0, "#2a1f5a"), (1, "#4a2a6e")]) + MOON_DEFS
+    body = f'<rect width="{W}" height="{H}" fill="url(#bg)"/>'
+    body += f'<rect x="520" y="70" width="210" height="160" rx="10" fill="#120c30" stroke="#d4af6a" stroke-width="5"/>'
+    body += moon(625, 150, 34, glow=False) + stars(rng, 10, 0, 0)
+    body += f'<path d="M625 70 L625 230 M520 150 L730 150" stroke="#d4af6a" stroke-width="3" opacity=".6"/>'
+    body += clock(140, 130, 58, 90, 0)
+    body += label(140, 230, "3 AM", 34, "#ffe08a", 1)
+    body += string_lights(-10, 480, 20, 30)
+    body += f'<rect y="500" width="{W}" height="100" fill="#3a2350"/>'
+    cards_l = "".join(f'<rect x="-14" y="-40" width="28" height="40" rx="4" fill="#fff" stroke="{LINE}" stroke-width="2" transform="rotate({a})"/>' for a in (-24, -8, 8))
+    cards_r = "".join(f'<rect x="-14" y="-40" width="28" height="40" rx="4" fill="#fff" stroke="{LINE}" stroke-width="2" transform="rotate({a})"/>' for a in (-8, 8, 24))
+    body += him(290, 590, 1.15, eye=("happy", "happy"), mth="laugh", la=(-40, -100), ra=(46, -116), tilt=-6,
+                front=f'<g transform="translate(46 -116)">{cards_l}' + heart(0, -26, 6, "#e0486f") + "</g>")
+    body += her(510, 590, 1.15, eye=("wink", "open"), mth="tongue", acc="bow", la=(-46, -116), ra=(40, -100), tilt=8,
+                front=f'<g transform="translate(-46 -116)">{cards_r}' + heart(0, -26, 6, "#e0486f") + "</g>")
+    body += f'<rect x="260" y="492" width="280" height="14" rx="6" fill="#b07a5a" stroke="{LINE}" stroke-width="3"/>'
+    for i, a in enumerate((-15, 10, 30)):
+        body += f'<rect x="{360 + i * 30}" y="470" width="28" height="40" rx="4" fill="#fff" stroke="{LINE}" stroke-width="2" transform="rotate({a} {374 + i * 30} 490)"/>'
+    body += label(400, 330, "haha!", 34, "#ff9ab4", 0.9)
+    body += floating_hearts(rng, 6, 330, 200, 470, 300, smin=6, smax=11)
+    return svg(W, H, body, defs)
+
+
+def ch_nandi():
+    W, H = 800, 600
+    rng = random.Random(205)
+    defs = lin("bg", [(0, "#6a5aa8"), (0.45, "#ff9ab4"), (0.8, "#ffcf9a"), (1, "#ffe8c0")])
+    body = f'<rect width="{W}" height="{H}" fill="url(#bg)"/>'
+    body += sun(400, 330, 70, "#ffe08a", "#fff1c4")
+    body += birds(520, 150, 3, "#7a4a6a") + birds(180, 200, 2, "#7a4a6a")
+    # sea of clouds
+    for i, (y, op) in enumerate(((360, 0.75), (395, 0.9), (430, 1))):
+        for x in range(-60, 880, 110):
+            body += cloud(x + (i * 40) % 110, y, 1.2, "#fff", op)
+    # hill top
+    body += f'<path d="M120 600 Q180 470 400 455 Q620 470 680 600 Z" fill="#7a5a7a"/>'
+    body += f'<path d="M200 520 Q400 470 600 520" stroke="#5c4460" stroke-width="5" fill="none"/>'
+    body += him(345, 575, 1.1, eye=("closed", "closed"), mth="smile", la=(-44, -70), ra=(60, -78), tilt=8)
+    body += her(455, 575, 1.1, eye=("closed", "closed"), mth="smile", acc="flower", la=(-62, -74), ra=(42, -66), tilt=-12,
+                dress="#fff4f7", dress_dark="#f48fb1")
+    body += label(400, 60, "Nandi Hills", 40, "#fff", 0.95)
+    body += heart(400, 290, 18, "#e0486f")
+    return svg(W, H, body, defs)
+
+
+def ch_knowing():
+    W, H = 800, 600
+    rng = random.Random(206)
+    defs = lin("bg", [(0, "#ffd6e2"), (1, "#e7dcff")])
+    body = f'<rect width="{W}" height="{H}" fill="url(#bg)"/>'
+    body += bokeh(rng, 18, W, H, ["#fff", "#ffd6e2", "#f3e1b5"], 10, 50)
+    body += speech(90, 80, 170, 52, "#fff", "left", label(175, 116, "good morning ♡", 26, "#6b3a44"))
+    body += speech(560, 120, 150, 52, "#ffd6e2", "right", label(635, 156, "miss you", 28, "#6b3a44"))
+    body += speech(110, 190, 120, 46, "#fff", "left", dots3(170, 213))
+    body += f'<g transform="translate(640 250)">' + phone(0, 0, 12, 1.6) + "</g>"
+    body += ground(W, H, 520, "#f2b8cc", 20)
+    body += her(330, 590, 1.2, eye=("happy", "happy"), mth="smile", acc="bow", la=(-44, -76), ra=(58, -86), tilt=-6, blushy=True)
+    body += him(470, 590, 1.2, eye=("heart", "heart"), mth="smile", la=(-58, -86), ra=(44, -70), tilt=6, blushy=True)
+    body += heart(400, 250, 34, "#e0486f") + heart(360, 196, 14, "#ff8fab") + heart(442, 190, 12, "#ff8fab")
+    return svg(W, H, body, defs)
+
+
+def ch_tea():
+    W, H = 800, 600
+    rng = random.Random(207)
+    defs = lin("bg", [(0, "#3a3a7a"), (0.4, "#b57aa8"), (0.75, "#ffb38a"), (1, "#ffe0b0")])
+    body = f'<rect width="{W}" height="{H}" fill="url(#bg)"/>'
+    body += stars(rng, 20, W, 140)
+    body += sun(640, 400, 60, "#ffd27a", "#fff1c4")
+    body += f'<path d="M0 420 L60 420 L60 370 L120 370 L120 400 L180 400 L180 340 L240 340 L240 410 L320 410 L320 360 L380 360 L380 420 L800 420 L800 600 L0 600 Z" fill="#4a2a5a" opacity=".55"/>'
+    body += clock(130, 140, 54, 180, 0)
+    body += label(130, 235, "6 AM", 34, "#fff", 1)
+    body += f'<rect y="480" width="{W}" height="120" fill="#6a3f5e"/>'
+    body += him(330, 590, 1.15, eye=("happy", "happy"), mth="smile", la=(-10, -98), ra=(60, -78), tilt=6,
+                front=chai(-8, -88, 1.3))
+    body += her(470, 590, 1.15, eye=("happy", "happy"), mth="smile", acc="bow", la=(-60, -80), ra=(10, -96), tilt=-8,
+                front=chai(8, -86, 1.3))
+    body += heart(400, 300, 16, "#e0486f") + heart(400, 260, 9, "#ff9ab4")
+    body += label(580, 110, "tea for two", 36, "#ffe8f0", 0.95)
+    return svg(W, H, body, defs)
+
+
+def house(x, y, s=1):
+    return (
+        f'<g transform="translate({x} {y}) scale({s})">'
+        f'<rect x="-110" y="-150" width="220" height="150" fill="#fff4e8" stroke="{LINE}" stroke-width="4"/>'
+        f'<path d="M-135 -145 L0 -250 L135 -145 Z" fill="#e0486f" stroke="{LINE}" stroke-width="4" stroke-linejoin="round"/>'
+        f'<rect x="60" y="-235" width="26" height="50" fill="#b06a6a" stroke="{LINE}" stroke-width="3"/>'
+        f'<rect x="-32" y="-90" width="64" height="90" rx="30" fill="#ffd27a" stroke="{LINE}" stroke-width="4"/>'
+        + heart(0, -58, 12, "#e0486f")
+        + f'<rect x="-92" y="-120" width="44" height="40" rx="6" fill="#ffe9a8" stroke="{LINE}" stroke-width="3"/>'
+        f'<rect x="48" y="-120" width="44" height="40" rx="6" fill="#ffe9a8" stroke="{LINE}" stroke-width="3"/>'
+        f'<circle cx="0" cy="-190" r="20" fill="#ffe9a8" stroke="{LINE}" stroke-width="3"/>'
+        "</g>"
+    )
+
+
+def ch_home():
+    W, H = 800, 600
+    rng = random.Random(208)
+    defs = lin("bg", [(0, "#24174e"), (1, "#7d4b8f")]) + MOON_DEFS
+    body = f'<rect width="{W}" height="{H}" fill="url(#bg)"/>'
+    body += stars(rng, 70, W, 300)
+    body += moon(680, 90, 36)
+    body += ground(W, H, 480, "#3b2a5e", 16)
+    body += f'<circle cx="400" cy="380" r="240" fill="#ffd27a" opacity=".12"/>'
+    body += house(400, 480, 1.3)
+    body += f'<path d="M360 480 L330 600 L470 600 L440 480 Z" fill="#c9a6b0" opacity=".6"/>'
+    body += f'<rect x="355" y="482" width="90" height="16" rx="4" fill="#e0486f"/>' + label(400, 496, "home", 16, "#fff", 1)
+    body += him(240, 590, 1.0, eye=("happy", "happy"), mth="smile", la=(-44, -70), ra=(44, -70), tilt=6)
+    body += her(560, 590, 1.0, eye=("happy", "happy"), mth="smile", acc="bow", la=(-44, -70), ra=(42, -66), tilt=-6)
+    body += flowers(rng, 12, 0, 250, 500, 595) + flowers(rng, 12, 550, 800, 500, 595)
+    body += label(130, 90, "since April ♡", 36, "#ffe8f0", 0.95)
+    body += heart(400, 140, 16, "#ff9ab4", 0.9)
+    return svg(W, H, body, defs)
+
+
+def postcard(x, y, rot, inner_id, title, scene):
+    return (f'<g transform="translate({x} {y}) rotate({rot})">'
+            f'<rect x="-118" y="-98" width="236" height="210" rx="8" fill="#fff" stroke="{LINE}" stroke-width="2.5"/>'
+            f'<clipPath id="{inner_id}"><rect x="-106" y="-86" width="212" height="150" rx="4"/></clipPath>'
+            f'<g clip-path="url(#{inner_id})">{scene}</g>'
+            + label(0, 98, title, 30, "#6b3a44", 1) + "</g>")
+
+
+def ch_trips():
+    W, H = 800, 600
+    rng = random.Random(209)
+    defs = lin("bg", [(0, "#cfe8ff"), (1, "#ffe1ec")])
+    body = f'<rect width="{W}" height="{H}" fill="url(#bg)"/>'
+    body += cloud(120, 60, 0.7) + cloud(700, 50, 0.6)
+    wayanad = (f'<rect x="-110" y="-90" width="220" height="160" fill="#bfe6d0"/>'
+               f'<path d="M-110 0 Q-60 -60 -10 -10 Q40 -70 110 -10 L110 70 L-110 70 Z" fill="#6fb07a"/>'
+               f'<path d="M-110 30 Q-40 -10 20 25 Q70 0 110 25 L110 70 L-110 70 Z" fill="#4e9a5e"/>'
+               + "".join(f'<path d="M{-100 + i * 26} {44 + (i % 2) * 6} q13 -10 26 0" stroke="#3a7a48" stroke-width="5" fill="none"/>' for i in range(9))
+               + f'<rect x="-100" y="-70" width="200" height="22" fill="#fff" opacity=".5"/>'
+               + f'<g transform="translate(40 -4) scale(.22)">{house(0, 0, 1)}</g>')
+    ooty = (f'<rect x="-110" y="-90" width="220" height="160" fill="#dfe7ff"/>'
+            f'<path d="M-110 10 L-60 -50 L-20 0 L30 -60 L110 10 L110 70 L-110 70 Z" fill="#8aa0c8"/>'
+            f'<ellipse cx="0" cy="45" rx="120" ry="22" fill="#9fd3ff"/>'
+            + "".join(f'<path d="M{x} 40 l-12 0 l12 -40 l12 40 Z" fill="#2f6a4a"/>' for x in (-90, -70, 70, 92))
+            + f'<rect x="-110" y="-30" width="220" height="16" fill="#fff" opacity=".55"/>')
+    goa = (f'<rect x="-110" y="-90" width="220" height="160" fill="#ffc39a"/>'
+           f'<circle cx="0" cy="0" r="30" fill="#ffe08a"/>'
+           f'<rect x="-110" y="0" width="220" height="30" fill="#5a9ad0"/>'
+           f'<rect x="-110" y="28" width="220" height="50" fill="#f6d8b0"/>'
+           f'<path d="M70 40 Q66 0 80 -40" stroke="#8a5a3a" stroke-width="6" fill="none"/>'
+           + "".join(f'<path d="M80 -40 q{dx} {dy} {dx * 2} {dy * 0.4 + 14}" stroke="#3f8a4a" stroke-width="7" fill="none" stroke-linecap="round"/>' for dx, dy in ((-20, -10), (20, -10), (-14, 10), (16, 8)))
+           + f'<circle cx="-60" cy="40" r="7" fill="#e0486f"/><circle cx="-44" cy="42" r="7" fill="#9db8ec"/><circle cx="-28" cy="40" r="7" fill="#ffd27a"/>')
+    body += postcard(150, 170, -7, "pw", "Wayanad ♡ home", wayanad)
+    body += postcard(400, 140, 3, "po", "Ooty", ooty)
+    body += postcard(650, 175, 8, "pg", "Goa + friends", goa)
+    body += f'<path d="M0 600 L0 520 Q400 470 800 520 L800 600 Z" fill="#f2c4d4"/>'
+    bag = (f'<g transform="translate(-74 -40)"><rect x="-22" y="-44" width="44" height="54" rx="8" fill="#e0486f" stroke="{LINE}" stroke-width="2.5"/>'
+           f'<path d="M-8 -44 L-8 -54 L8 -54 L8 -44" stroke="{LINE}" stroke-width="3" fill="none"/>' + heart(0, -18, 8, "#fff") + "</g>")
+    body += him(340, 590, 0.95, eye=("happy", "happy"), mth="laugh", la=(-60, -40), ra=(60, -78), hold=bag)
+    body += her(460, 590, 0.95, eye=("happy", "happy"), mth="laugh", acc="flower", la=(-62, -74), ra=(42, -66))
+    body += f'<path d="M150 290 Q280 330 400 280 Q520 330 650 290" stroke="#e0486f" stroke-width="3" stroke-dasharray="6 10" fill="none"/>'
+    body += heart(400, 380, 14, "#e0486f")
+    return svg(W, H, body, defs)
+
+
 SCENES = {
     "her.svg": scene_her,
     "us.svg": scene_us,
-    "chapter-1.svg": ch1, "chapter-2.svg": ch2, "chapter-3.svg": ch3, "chapter-4.svg": ch4,
-    "chapter-5.svg": ch5, "chapter-6.svg": ch6, "chapter-7.svg": ch7,
+    "story-01-church-street.svg": ch_halloween,
+    "story-02-mails.svg": ch_mail,
+    "story-03-tea-shop.svg": ch_teashop,
+    "story-04-madiwala-nights.svg": ch_games,
+    "story-05-nandi-hills.svg": ch_nandi,
+    "story-06-no-proposal.svg": ch_knowing,
+    "story-07-tea-at-6.svg": ch_tea,
+    "story-08-our-home.svg": ch_home,
+    "story-09-trips.svg": ch_trips,
+    "story-10-still-choosing.svg": ch7,
 }
 
 if __name__ == "__main__":

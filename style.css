@@ -55,7 +55,7 @@ body {
   line-height: 1.7;
   color: var(--ink);
   background: var(--cream);
-  overflow-x: hidden;
+  overflow-x: hidden; overflow-x: clip;
   -webkit-font-smoothing: antialiased;
   -webkit-tap-highlight-color: transparent;
 }
@@ -127,7 +127,7 @@ body.is-open .progress { opacity: 1; }
 
 /* Toast */
 .toast {
-  position: fixed; left: 50%; bottom: calc(5.5rem + env(safe-area-inset-bottom)); z-index: 95;
+  position: fixed; left: 50%; bottom: calc(1.5rem + env(safe-area-inset-bottom)); z-index: 95;
   max-width: min(92vw, 420px);
   padding: .8rem 1.3rem; border-radius: 16px;
   background: rgba(58, 31, 44, .92); color: var(--cream);
@@ -254,8 +254,11 @@ body.is-open .progress { opacity: 1; }
 
 .section {
   position: relative; isolation: isolate; overflow: hidden;
-  padding: clamp(5.5rem, 11vw, 9.5rem) 1.25rem;
+  padding: clamp(5.5rem, 11vw, 9.5rem) max(1.25rem, env(safe-area-inset-right)) clamp(5.5rem, 11vw, 9.5rem) max(1.25rem, env(safe-area-inset-left));
 }
+
+/* Touch devices (iPhone): no long-press callouts or accidental text selection on tappable things */
+img, .jar, .reason-card, .envelope, .cake, .btn { -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; }
 
 /* soft cinematic fade into each section */
 .section::before {
@@ -269,7 +272,7 @@ body.is-open .progress { opacity: 1; }
 .welcome {
   position: fixed; inset: 0; z-index: 50;
   display: grid; place-items: center; overflow: hidden;
-  padding: 2rem 1.25rem calc(2rem + env(safe-area-inset-bottom));
+  padding: calc(2rem + env(safe-area-inset-top)) max(1.25rem, env(safe-area-inset-right)) calc(2rem + env(safe-area-inset-bottom)) max(1.25rem, env(safe-area-inset-left));
   text-align: center;
   background:
     radial-gradient(ellipse at 18% 12%, rgba(205, 189, 240, .85), transparent 55%),
@@ -565,7 +568,7 @@ body.is-open .main { opacity: 1; }
   font-family: var(--font-sans); font-size: .82rem; letter-spacing: .08em; color: var(--ink-soft);
   padding: .3rem .85rem; border-radius: 999px; background: rgba(246, 193, 204, .35);
 }
-.chapter__date svg { width: 14px; height: 14px; }
+.chapter__date svg { width: 14px; height: 13px; fill: var(--red); flex: none; }
 .chapter__text { color: var(--ink); }
 
 .story__end { margin-top: 3rem; text-align: center; font-family: var(--font-hand); font-size: 1.8rem; color: var(--red); }
@@ -885,14 +888,14 @@ body.is-open .main { opacity: 1; }
     linear-gradient(180deg, #0e0a2c 0%, var(--night) 100%);
 }
 .teaser .container { display: grid; justify-items: center; gap: 1rem; }
-.teaser__title { font-size: clamp(3rem, 1.8rem + 5.4vw, 6rem); }
+.teaser__title { font-size: clamp(2.8rem, 1.6rem + 4.4vw, 5rem); max-width: min(100%, 16ch); text-wrap: balance; overflow-wrap: break-word; }
 .teaser__dots span { animation: blink 1.6s infinite both; }
 .teaser__dots span:nth-child(2) { animation-delay: .25s; }
 .teaser__dots span:nth-child(3) { animation-delay: .5s; }
 .teaser__sub { font-style: italic; color: rgba(255, 233, 240, .75); max-width: 34ch; margin-bottom: 1.4rem; }
 
 .footer {
-  padding: 2rem 1.25rem calc(5.5rem + env(safe-area-inset-bottom));
+  padding: 2rem 1.25rem calc(2rem + env(safe-area-inset-bottom));
   text-align: center; background: var(--night); color: rgba(255, 233, 240, .6);
   font-family: var(--font-sans); font-size: .82rem; letter-spacing: .08em;
 }
@@ -1075,11 +1078,23 @@ body.finale-open { overflow: hidden; }
 }
 
 @media (max-width: 640px) {
-  .section { padding-inline: 1rem; }
+  .section { padding-inline: max(1rem, env(safe-area-inset-left)) max(1rem, env(safe-area-inset-right)); }
+  .future__moon { top: 1.4rem; right: 1.2rem; width: 54px; }
   .jar { width: 200px; height: 262px; }
   .jar__tag { right: -14px; }
   .reasons__grid { grid-template-columns: 1fr; }
-  .reason-card { height: 240px; }
+  .reason-card { height: 215px; }
+  .reason-card__face { padding: 1.4rem 1.3rem; }
+
+  /* Final surprise: fit the closing screen on one iPhone screen */
+  .finale__final { gap: .85rem; padding-top: calc(3.6rem + env(safe-area-inset-top)); }
+  .finale__photo { width: min(46vw, 220px, 21svh); }
+  .finale__title { font-size: clamp(2.6rem, 2rem + 4vw, 3.4rem); }
+  .finale__msg { font-size: 1.05rem; line-height: 1.5; }
+  .finale__forever { font-size: 1.25rem; margin-top: .2rem; }
+  .finale__love { font-size: 2.1rem; }
+  .finale__actions { margin-top: .4rem; }
+  .finale__close { top: calc(.75rem + env(safe-area-inset-top)); }
   .dreams { grid-template-columns: 1fr; }
   .cake { transform: scale(.86); margin: -20px 0 -24px; }
   .counter__item { min-width: calc(50% - .5rem); }
