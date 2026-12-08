@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f6c1cc">
+  <meta name="description" content="A little love letter, made just for you.">
+  <title>For You, My Love ❤️</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>❤️</text></svg>">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Great+Vibes&family=Jost:wght@300;400;500&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<!--
+  ✏️  HOW TO PERSONALISE
+  Names, dates, photo paths, the timeline chapters, gallery captions,
+  reasons and your personal birthday note all live in the CONFIG object
+  at the very top of script.js. The longer fixed texts (letter, future
+  dreams, final surprise) are right here in this file — just edit the words.
+-->
+
+<body class="is-locked">
+
+  <!-- Reusable heart icon -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-heart" viewBox="0 0 32 29.6">
+      <path d="M23.6,0c-3.4,0-6.3,2.7-7.6,5.6C14.7,2.7,11.8,0,8.4,0C3.8,0,0,3.8,0,8.4c0,9.4,9.5,11.9,16,21.2c6.1-9.3,16-12.1,16-21.2C32,3.8,28.2,0,23.6,0z"/>
+    </symbol>
+  </svg>
+
+  <!-- ===================== LOADING SCREEN ===================== -->
+  <div class="loader" id="loader" role="status" aria-label="Loading">
+    <svg class="loader__heart" aria-hidden="true"><use href="#i-heart"/></svg>
+    <p class="loader__text">Preparing something special for you<span class="loader__dots"><span>.</span><span>.</span><span>.</span></span></p>
+  </div>
+
+  <!-- ===================== GLOBAL LAYERS ===================== -->
+  <canvas class="ambient" id="ambient" aria-hidden="true"></canvas>
+  <canvas class="confetti" id="confetti" aria-hidden="true"></canvas>
+  <div class="progress" aria-hidden="true"><span class="progress__bar" id="progressBar"></span></div>
+
+  <audio id="bgMusic" loop preload="auto"></audio>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- ===================== 1. WELCOME ===================== -->
+  <section class="welcome" id="welcome" aria-labelledby="welcomeTitle">
+    <div class="welcome__orb welcome__orb--1" aria-hidden="true"></div>
+    <div class="welcome__orb welcome__orb--2" aria-hidden="true"></div>
+    <div class="welcome__orb welcome__orb--3" aria-hidden="true"></div>
+
+    <div class="welcome__content">
+      <div class="welcome__heart anim-in" style="--d:.1s" aria-hidden="true">
+        <span class="welcome__ring"></span>
+        <span class="welcome__ring welcome__ring--2"></span>
+        <svg class="welcome__heart-svg" viewBox="0 0 32 29.6">
+          <defs>
+            <linearGradient id="heartGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#ff9ab4"/>
+              <stop offset=".55" stop-color="#d42a52"/>
+              <stop offset="1" stop-color="#7d0d24"/>
+            </linearGradient>
+          </defs>
+          <path fill="url(#heartGrad)" d="M23.6,0c-3.4,0-6.3,2.7-7.6,5.6C14.7,2.7,11.8,0,8.4,0C3.8,0,0,3.8,0,8.4c0,9.4,9.5,11.9,16,21.2c6.1-9.3,16-12.1,16-21.2C32,3.8,28.2,0,23.6,0z"/>
+          <ellipse cx="9" cy="8" rx="3.2" ry="2" fill="#fff" opacity=".45" transform="rotate(-30 9 8)"/>
+        </svg>
+      </div>
+
+      <p class="eyebrow anim-in" style="--d:.5s">Dear <span data-her-name></span></p>
+      <h1 class="welcome__title anim-in" id="welcomeTitle" style="--d:.8s">For the most beautiful person in my world ❤️</h1>
+      <p class="welcome__sub anim-in" style="--d:1.3s">Today is not just another day.<br>It's the day my favourite person was born.</p>
+      <button class="btn btn--primary btn--pulse anim-in" style="--d:1.8s" id="openSurprise" type="button">
+        <span>Open Your Surprise 💌</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- ===================== MAIN STORY ===================== -->
+  <main class="main" id="main" aria-hidden="true" inert>
+
+    <!-- ===================== 2. BIRTHDAY ===================== -->
+    <section class="section birthday" id="birthday" data-on-reveal="birthday">
+      <div class="balloons" aria-hidden="true">
+        <span class="balloon" style="--x:4%;  --c:#f48fb1; --dur:17s; --delay:-2s;  --s:1"></span>
+        <span class="balloon" style="--x:15%; --c:#cdbdf0; --dur:21s; --delay:-9s;  --s:.8"></span>
+        <span class="balloon" style="--x:27%; --c:#d4af6a; --dur:19s; --delay:-14s; --s:.9"></span>
+        <span class="balloon" style="--x:72%; --c:#e0486f; --dur:18s; --delay:-5s;  --s:1"></span>
+        <span class="balloon" style="--x:83%; --c:#f6c1cc; --dur:22s; --delay:-12s; --s:.85"></span>
+        <span class="balloon" style="--x:93%; --c:#b39ddb; --dur:20s; --delay:-1s;  --s:.95"></span>
+        <span class="balloon" style="--x:50%; --c:#f3e1b5; --dur:24s; --delay:-17s; --s:.7"></span>
+      </div>
+
+      <div class="container">
+        <header class="section-head">
+          <p class="eyebrow reveal">The day the world got brighter</p>
+          <h2 class="script-title birthday__title reveal-chars" id="birthdayTitle"><span class="split">Happy Birthday, My Love!</span> <span class="title-emoji">🎂❤️</span></h2>
+          <div class="ornament reveal" aria-hidden="true"><span></span><svg><use href="#i-heart"/></svg><span></span></div>
+          <p class="lead reveal" style="--delay:.2s">Of all the beautiful things that happened in my life, meeting you will always be my favourite. Your smile makes my ordinary days extraordinary, and your presence makes my world complete. I wish you endless happiness, beautiful dreams, and all the love your heart can hold.</p>
+        </header>
+
+        <div class="birthday__grid">
+          <figure class="portrait reveal reveal--left">
+            <div class="portrait__frame">
+              <img data-photo="birthday" alt="The birthday girl">
+            </div>
+            <span class="portrait__sparkle portrait__sparkle--1" aria-hidden="true">✦</span>
+            <span class="portrait__sparkle portrait__sparkle--2" aria-hidden="true">✧</span>
+            <span class="portrait__sparkle portrait__sparkle--3" aria-hidden="true">✦</span>
+            <figcaption>The reason today is so special ✨</figcaption>
+          </figure>
+
+          <div class="cake-card reveal reveal--right">
+            <div class="cake" id="cake" aria-hidden="true">
+              <div class="cake__plate"></div>
+              <div class="cake__tier cake__tier--1"></div>
+              <div class="cake__tier cake__tier--2"></div>
+              <div class="cake__tier cake__tier--3"></div>
+              <div class="cake__candles">
+                <span class="candle"><span class="flame"></span><span class="smoke"></span></span>
+                <span class="candle"><span class="flame"></span><span class="smoke"></span></span>
+                <span class="candle"><span class="flame"></span><span class="smoke"></span></span>
+              </div>
+            </div>
+            <p class="cake__wish" id="cakeWish" aria-live="polite">Close your eyes and make a wish…</p>
+            <button class="btn btn--soft" id="blowBtn" type="button">Make a wish &amp; blow 🕯️</button>
+          </div>
+        </div>
+
+        <!-- Personal birthday note: edit CONFIG.personalNote in script.js -->
+        <article class="note reveal reveal--zoom">
+          <span class="note__tape" aria-hidden="true"></span>
+          <p class="note__label">A little note, just for you</p>
+          <div class="note__body" id="personalNote"></div>
+          <p class="note__sign">— Forever yours, <span data-your-name></span></p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ===================== DAYS TOGETHER ===================== -->
+    <section class="section together" id="together" data-on-reveal="counter">
+      <div class="container">
+        <header class="section-head">
+          <p class="eyebrow reveal">Since <span id="startDate"></span></p>
+          <h2 class="script-title reveal">Every Second With You</h2>
+        </header>
+        <div class="counter reveal reveal--zoom" id="counter">
+          <div class="counter__item counter__item--days"><span class="counter__num" data-unit="days">0</span><span class="counter__label">Days</span></div>
+          <div class="counter__item"><span class="counter__num" data-unit="hours">00</span><span class="counter__label">Hours</span></div>
+          <div class="counter__item"><span class="counter__num" data-unit="minutes">00</span><span class="counter__label">Minutes</span></div>
+          <div class="counter__item"><span class="counter__num" data-unit="seconds">00</span><span class="counter__label">Seconds</span></div>
+        </div>
+        <p class="together__caption reveal">That's more than <strong id="totalHours">0</strong> hours of loving you —<br>and I'd happily live every one of them all over again.</p>
+      </div>
+    </section>
+
+    <!-- ===================== 3. OUR STORY ===================== -->
+    <section class="section story" id="story">
+      <div class="container">
+        <header class="section-head">
+          <p class="eyebrow reveal">Once upon a time</p>
+          <h2 class="script-title reveal">Our Story <span class="script-title__sub">— My Favourite Love Story —</span></h2>
+        </header>
+
+        <!-- Chapters are generated from CONFIG.chapters in script.js -->
+        <div class="timeline" id="timelineWrap">
+          <div class="timeline__line" aria-hidden="true"><span class="timeline__fill" id="timelineFill"></span></div>
+          <ol class="timeline__list" id="timeline"></ol>
+        </div>
+
+        <p class="story__end reveal">…and the most beautiful chapters are still waiting to be written.</p>
+      </div>
+    </section>
+
+    <!-- ===================== 4. LOVE JAR ===================== -->
+    <section class="section lovejar-section" id="lovejar">
+      <span class="doodle doodle--1" aria-hidden="true">us ♡</span>
+      <span class="doodle doodle--2" aria-hidden="true">only you ✿</span>
+      <span class="doodle doodle--3" aria-hidden="true">forever ⟡</span>
+
+      <div class="container">
+        <header class="section-head">
+          <p class="eyebrow reveal">A jar full of little love notes</p>
+          <h2 class="script-title reveal">Little Notes From My Heart</h2>
+          <p class="section-sub reveal">Tap the jar and pull out a note. There's always another one waiting.</p>
+        </header>
+
+        <!-- Notes come from CONFIG.loveNotes in script.js -->
+        <div class="lovejar reveal reveal--zoom">
+          <button class="jar" id="loveJar" type="button" aria-label="Pull a love note from the jar">
+            <span class="jar__lid" aria-hidden="true"></span>
+            <span class="jar__glass" id="jarHearts" aria-hidden="true"></span>
+            <span class="jar__tag" aria-hidden="true">open me ♡</span>
+          </button>
+
+          <div class="jar-note" id="jarNote" aria-live="polite">
+            <span class="jar-note__tape" aria-hidden="true"></span>
+            <p class="jar-note__text" id="jarNoteText">Tap the jar for your first note 💌</p>
+            <p class="jar-note__count" id="jarNoteCount"></p>
+          </div>
+        </div>
+
+        <blockquote class="quote reveal">
+          <p>If I could relive any part of my life, I would choose every moment spent with you.</p>
+        </blockquote>
+      </div>
+    </section>
+
+    <!-- ===================== 5. REASONS ===================== -->
+    <section class="section reasons" id="reasons">
+      <div class="container">
+        <header class="section-head">
+          <p class="eyebrow eyebrow--light reveal">Tap each card</p>
+          <h2 class="script-title script-title--light reveal">Reasons Why I Love You</h2>
+          <p class="section-sub section-sub--light reveal">The list is endless — these are only a few</p>
+        </header>
+
+        <!-- Cards are generated from CONFIG.reasons in script.js -->
+        <div class="reasons__grid" id="reasonsGrid"></div>
+      </div>
+    </section>
+
+    <!-- ===================== 6. LETTER ===================== -->
+    <section class="section letter" id="letter">
+      <div class="container">
+        <header class="section-head">
+          <p class="eyebrow eyebrow--light reveal">Sealed with love</p>
+          <h2 class="script-title script-title--light reveal">A Letter From My Heart</h2>
+        </header>
+
+        <div class="letter-stage" id="letterStage">
+          <div class="envelope-wrap reveal reveal--zoom">
+            <button class="envelope" id="envelope" type="button" aria-label="Open the letter" aria-controls="letterPaper" aria-expanded="false">
+              <span class="envelope__back"></span>
+              <span class="envelope__flap"></span>
+              <span class="envelope__peek"><i></i><i></i><i></i></span>
+              <span class="envelope__pocket"></span>
+              <span class="envelope__seal"><svg><use href="#i-heart"/></svg></span>
+            </button>
+            <p class="envelope__hint">Tap the envelope to open it ✉️</p>
+          </div>
+
+          <!-- ✏️ Edit your letter here -->
+          <article class="paper" id="letterPaper" tabindex="-1" aria-label="A letter from my heart">
+            <p class="paper__line paper__greeting" style="--i:0">My Love,</p>
+            <p class="paper__line" style="--i:1">We may not have a perfect love story. We have had arguments, misunderstandings, difficult days, and moments when everything felt complicated. But through everything, my heart still chooses you.</p>
+            <p class="paper__line" style="--i:2">Thank you for being part of my life, for understanding me, for loving me, and for making even the simplest moments special.</p>
+            <p class="paper__line" style="--i:3">I don't just want beautiful memories with you. I want a beautiful future with you.</p>
+            <p class="paper__line" style="--i:4">I love you more than words could ever explain.</p>
+            <p class="paper__line paper__sign" style="--i:5">Forever yours,<br><span data-your-name></span></p>
+            <button class="btn btn--ghost paper__fold" id="foldLetter" type="button">Fold it back ✉️</button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 7. FUTURE ===================== -->
+    <section class="section future" id="future">
+      <div class="stars" aria-hidden="true"></div>
+      <div class="future__moon" aria-hidden="true"></div>
+
+      <div class="container">
+        <header class="section-head">
+          <p class="eyebrow eyebrow--light reveal">Written in the stars</p>
+          <h2 class="script-title script-title--light reveal">Our Future Together</h2>
+          <p class="section-sub section-sub--light reveal">Every dream I have, has you in it</p>
+        </header>
+
+        <!-- ✏️ Edit your dreams here -->
+        <ul class="dreams">
+          <li class="dream reveal" style="--delay:0s"><span class="dream__icon">✈️</span><h3>Travelling together</h3><p>Window seats, new cities, and getting lost anywhere in the world — as long as it's with my hand in yours.</p></li>
+          <li class="dream reveal" style="--delay:.1s"><span class="dream__icon">🏡</span><h3>Building our dream home</h3><p>Fairy lights, lazy Sunday mornings, and a little place that feels like us in every corner.</p></li>
+          <li class="dream reveal" style="--delay:.2s"><span class="dream__icon">🎂</span><h3>Every birthday, together</h3><p>Every candle, every wish, every year — I want to be the one standing beside you.</p></li>
+          <li class="dream reveal" style="--delay:.3s"><span class="dream__icon">📸</span><h3>Countless memories</h3><p>A thousand more photos, inside jokes, and moments only the two of us will ever understand.</p></li>
+          <li class="dream reveal" style="--delay:.4s"><span class="dream__icon">👵🏻👴🏻</span><h3>Growing old together</h3><p>Grey hair, slow walks, and still laughing at the same silly jokes after all these years.</p></li>
+          <li class="dream reveal" style="--delay:.5s"><span class="dream__icon">💞</span><h3>Choosing each other</h3><p>Not just once, not just today — but every single day, for the rest of our lives.</p></li>
+        </ul>
+
+        <blockquote class="quote quote--light reveal">
+          <p>I don't know everything that tomorrow holds, but I know who I want beside me.</p>
+        </blockquote>
+      </div>
+    </section>
+
+    <!-- ===================== 8. FINAL SURPRISE TEASER ===================== -->
+    <section class="section teaser" id="finale">
+      <div class="stars stars--dense" aria-hidden="true"></div>
+      <div class="container">
+        <p class="eyebrow eyebrow--light reveal">Before you go…</p>
+        <h2 class="script-title script-title--light teaser__title reveal">Wait<span class="teaser__dots"><span>.</span><span>.</span><span>.</span></span> There's One More Thing ❤️</h2>
+        <p class="teaser__sub reveal">Take a deep breath. Turn the volume up a little. Then press the button.</p>
+        <button class="btn btn--gold btn--pulse reveal reveal--zoom" id="finaleBtn" type="button"><span>One Last Surprise ✨</span></button>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <p>Made with every bit of my heart, for <span data-her-name></span> <svg aria-hidden="true"><use href="#i-heart"/></svg></p>
+    </footer>
+  </main>
+
+  <!-- ===================== 9. FINAL SURPRISE (FULLSCREEN) ===================== -->
+  <div class="finale" id="finaleOverlay" role="dialog" aria-modal="true" aria-label="One last surprise" hidden>
+    <canvas class="finale__sky" id="finaleSky" aria-hidden="true"></canvas>
+    <div class="finale__moon" aria-hidden="true"></div>
+    <button class="finale__close" id="finaleClose" type="button" aria-label="Close the surprise">&times;</button>
+
+    <div class="finale__stage" id="finaleStage" aria-live="polite">
+      <p class="finale__line">Today, I celebrate the day you came into this world.</p>
+      <p class="finale__line">But I also celebrate the beautiful journey we started together.</p>
+      <p class="finale__line">Through every smile, every tear, every fight, and every beautiful memory...</p>
+      <p class="finale__line finale__line--big">I would still choose you.</p>
+    </div>
+
+    <div class="finale__final" id="finaleFinal">
+      <div class="finale__photo" style="--i:0">
+        <img data-photo="couple" alt="The two of us, together">
+      </div>
+      <h2 class="finale__title" style="--i:1">Happy Anniversary to Us! <svg class="finale__heart" aria-hidden="true"><use href="#i-heart"/></svg></h2>
+      <p class="finale__msg" style="--i:2">Happy Birthday to the love of my life, and Happy Anniversary to the most beautiful chapter of my life — <strong>US</strong>.</p>
+      <p class="finale__msg" style="--i:3">Here's to everything we have been, everything we are, and everything we will become together.</p>
+      <p class="finale__forever" style="--i:4">You. Me. Always. <span class="finale__inf">♾️</span></p>
+      <p class="finale__love" style="--i:5">I Love You, Forever and Beyond.</p>
+      <div class="finale__actions" style="--i:6">
+        <button class="btn btn--ghost-light" id="finaleReplay" type="button">Watch it again ↺</button>
+      </div>
+    </div>
+  </div>
+
+  <noscript>
+    <div class="noscript">Please enable JavaScript to open your surprise ❤️</div>
+  </noscript>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
